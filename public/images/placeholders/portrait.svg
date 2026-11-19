@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none">
+  <defs>
+    <radialGradient id="g" cx="0.5" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#B7FF45" stop-opacity="0.22"/>
+      <stop offset="0.6" stop-color="#111612" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1D241E"/>
+      <stop offset="1" stop-color="#111612"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="#0D110E"/>
+  <rect width="800" height="1000" fill="url(#g)"/>
+  <circle cx="400" cy="390" r="150" fill="url(#body)" stroke="#263029" stroke-width="2"/>
+  <path d="M130 1000c0-170 120-300 270-300s270 130 270 300" fill="url(#body)" stroke="#263029" stroke-width="2"/>
+  <text x="400" y="930" text-anchor="middle" font-family="Inter, sans-serif" font-size="26" letter-spacing="4" fill="#A0AAA1">YOUR PHOTO HERE</text>
+</svg>
