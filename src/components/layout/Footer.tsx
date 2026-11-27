@@ -1,10 +1,8 @@
 import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Logo } from "@/components/ui/Logo";
 import { SocialIcon } from "@/components/ui/SocialIcon";
 import { mainNav, siteConfig, socialLinks } from "@/config/site";
-import { services } from "@/data/services";
 
 async function CopyrightYear() {
   "use cache";
@@ -13,34 +11,14 @@ async function CopyrightYear() {
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-surface/40">
-      <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+    <footer className="border-t border-line bg-surface-2">
+      <Container className="flex flex-col gap-8 py-10 md:flex-row md:items-start md:justify-between">
+        <div>
           <Logo />
-          <p className="mt-5 max-w-sm leading-relaxed text-muted">
-            Freelance performance marketing for brands that want clear strategy, honest reporting
-            and campaigns that grow.
-          </p>
-          <ul className="mt-8 flex gap-3">
-            {socialLinks.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={link.label}
-                  className="grid size-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent"
-                >
-                  <SocialIcon name={link.label} className="size-4" />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-3 text-sm text-muted">Led by {siteConfig.ownerName}</p>
         </div>
-
-        <nav aria-label="Footer" className="lg:col-span-2">
-          <h2 className="text-sm font-medium text-fg">Pages</h2>
-          <ul className="mt-5 space-y-3 text-sm">
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="text-muted transition-colors hover:text-accent">
@@ -50,56 +28,32 @@ export function Footer() {
             ))}
           </ul>
         </nav>
-
-        <div className="lg:col-span-2">
-          <h2 className="text-sm font-medium text-fg">Services</h2>
-          <ul className="mt-5 space-y-3 text-sm">
-            {services.map((service) => (
-              <li key={service.slug}>
-                <Link
-                  href={`/services#${service.slug}`}
-                  className="text-muted transition-colors hover:text-accent"
+        <div className="text-sm">
+          <a href={`mailto:${siteConfig.email}`} className="text-soft transition-colors hover:text-accent">
+            {siteConfig.email}
+          </a>
+          <ul className="mt-3 flex gap-3">
+            {socialLinks.map((link) => (
+              <li key={link.label}>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.label}
+                  className="grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent"
                 >
-                  {service.title}
-                </Link>
+                  <SocialIcon name={link.label} className="size-4" />
+                </a>
               </li>
             ))}
           </ul>
         </div>
-
-        <div className="lg:col-span-3">
-          <h2 className="text-sm font-medium text-fg">Contact</h2>
-          <ul className="mt-5 space-y-3 text-sm text-muted">
-            <li>
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="inline-flex items-center gap-2 transition-colors hover:text-accent"
-              >
-                <Mail aria-hidden className="size-4" />
-                {siteConfig.email}
-              </a>
-            </li>
-            <li className="inline-flex items-center gap-2">
-              <MapPin aria-hidden className="size-4" />
-              {siteConfig.location}
-            </li>
-          </ul>
-        </div>
       </Container>
-
-      <Container className="flex flex-col gap-3 border-t border-line py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <Container className="border-t border-line py-5 text-xs text-muted">
         <p>
           © <CopyrightYear /> {siteConfig.name}. All rights reserved.
         </p>
-        <p>Meta Ads · Google Ads · Social Media Marketing</p>
       </Container>
-
-      <p
-        aria-hidden
-        className="pointer-events-none -mb-[0.22em] text-center font-display text-[22vw] leading-none font-semibold tracking-tighter text-fg/[0.03] select-none"
-      >
-        BrandFlux
-      </p>
     </footer>
   );
 }

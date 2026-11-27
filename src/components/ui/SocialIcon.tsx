@@ -36,11 +36,20 @@ function FacebookIcon(props: IconProps) {
   );
 }
 
+function XIcon(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" {...props}>
+      <path d="M14.7 10.3 21.4 3h-1.6l-5.8 6.4L9.3 3H3.2l7 10.1L3.2 21h1.6l6.2-6.8L14.7 21h6.1l-7.3-10.7Zm-2.2 2.4-.7-1-5.7-8h2.4l4.6 6.5.7 1 6 8.4h-2.4l-4.9-6.9Z" />
+    </svg>
+  );
+}
+
 const icons = {
   Fiverr: FiverrIcon,
   LinkedIn: LinkedInIcon,
   Instagram: InstagramIcon,
   Facebook: FacebookIcon,
+  X: XIcon,
 } as const;
 
 export type SocialIconName = keyof typeof icons;

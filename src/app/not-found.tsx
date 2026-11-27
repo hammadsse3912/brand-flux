@@ -28,8 +28,8 @@ export default function NotFound() {
           <Button href="/" withArrow>
             Back to home
           </Button>
-          <Button href="/portfolio" variant="secondary">
-            View portfolio
+          <Button href="/case-studies" variant="secondary">
+            View case studies
           </Button>
         </div>
       </Container>

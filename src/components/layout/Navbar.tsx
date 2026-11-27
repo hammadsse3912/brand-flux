@@ -82,7 +82,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <Button href="/contact" size="sm" withArrow className="hidden sm:inline-flex">
-            Let&apos;s talk
+            Get a free ad audit
           </Button>
           <button
             type="button"
@@ -129,7 +129,7 @@ export function Navbar() {
             </ul>
           </nav>
           <Button href="/contact" size="lg" withArrow className="mt-10 w-full">
-            Let&apos;s talk
+            Get a free ad audit
           </Button>
         </Container>
       </div>
