@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { businessTypes, spendRanges } from "@/data/content";
 import { siteConfig } from "@/config/site";
 
@@ -15,6 +16,8 @@ function clean(value: unknown, max: number) {
 }
 
 export async function POST(request: Request) {
+  await connection();
+
   let body: Payload;
   try {
     body = (await request.json()) as Payload;
@@ -68,7 +71,7 @@ export async function POST(request: Request) {
     },
     body: JSON.stringify({
       from: process.env.RESEND_FROM ?? "BrandFlux <website@brandflux.io>",
-      to: [siteConfig.email],
+      to: [process.env.CONTACT_TO ?? siteConfig.email],
       reply_to: email,
       subject: `Free audit request from ${name}`,
       text,
