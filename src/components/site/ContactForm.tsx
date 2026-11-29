@@ -64,8 +64,8 @@ export function ContactForm() {
         </label>
       </div>
       <label className="mt-4 block text-sm">
-        <span className="mb-2 block text-soft">Website</span>
-        <input name="website" type="url" placeholder="https://" className={inputClass} />
+        <span className="mb-2 block text-soft">Website <span className="text-muted">(optional)</span></span>
+        <input name="website" type="text" inputMode="url" autoComplete="url" placeholder="https://" className={inputClass} />
       </label>
       <div className="mt-4 grid gap-4 sm:grid-cols-2">
         <label className="block text-sm">
